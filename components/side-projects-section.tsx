@@ -1,97 +1,99 @@
-"use client"
-
 import Image from "next/image"
-import { Github, ExternalLink, Cpu, Youtube } from "lucide-react"
-import { Card, CardContent } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-
+import { ArrowUpRight, Github, Youtube } from "lucide-react"
 import { sideProjects } from "@/lib/data"
 
 export function SideProjectsSection() {
   return (
-    <section id="side-projects" className="py-24 px-4 sm:px-6 lg:px-8 bg-secondary/50" suppressHydrationWarning>
-      <div className="max-w-5xl mx-auto" suppressHydrationWarning>
-        <div className="flex items-center justify-between mb-12">
-          <div>
-            <h2 className="text-sm font-medium tracking-widest text-muted-foreground uppercase">Side Projects</h2>
-            <p className="text-sm text-muted-foreground mt-2">
-              Small experiments that keep my tooling sharp between research deployments.
-            </p>
-          </div>
-          <Button asChild variant="outline" className="hidden sm:inline-flex">
-            <a
-              href="https://github.com/kungslowjam"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2"
-              suppressHydrationWarning
-            >
-              <Github className="w-4 h-4" />
-              GitHub
-            </a>
-          </Button>
-        </div>
+    <section id="side-projects" className="py-10 border-b border-border">
+      <div className="mb-6">
+        <h2 className="text-xs font-mono font-medium uppercase tracking-widest text-muted-foreground">
+          Side Projects & Open Source
+        </h2>
+      </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {sideProjects.map((project, index) => (
-            <Card
-              key={index}
-              className="group border border-border hover:border-foreground/20 transition-all duration-300 hover:shadow-lg"
-            >
-              <CardContent className="p-6 flex flex-col h-full">
-                {project.image ? (
-                  <div className="relative w-full h-40 rounded-xl overflow-hidden mb-4 border border-border/60 bg-muted">
-                    <Image
-                      src={project.image.src}
-                      alt={project.image.alt}
-                      fill
-                      className="object-cover"
-                      sizes="(min-width: 768px) 50vw, 100vw"
-                    />
-                  </div>
-                ) : null}
-                <div className="flex items-start justify-between mb-4">
-                  <div className="p-2 bg-secondary rounded-lg group-hover:bg-foreground group-hover:text-background transition-colors duration-300">
-                    <Cpu className="w-5 h-5" />
-                  </div>
-                  <div className="flex items-center gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {sideProjects.map((project, index) => (
+          <article
+            key={index}
+            className="cv-item group flex flex-col rounded-xl border border-border bg-card overflow-hidden hover:border-foreground/30 transition-colors"
+          >
+            {project.image && (
+              <div className="no-print relative aspect-[16/9] w-full bg-muted/40 border-b border-border overflow-hidden">
+                <Image
+                  src={project.image.src}
+                  alt={project.image.alt}
+                  fill
+                  sizes="(min-width: 640px) 420px, 100vw"
+                  className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </div>
+            )}
+
+            <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div className="space-y-1.5">
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="text-sm font-semibold text-foreground leading-snug">
+                    {project.title}
+                  </h3>
+                  <div className="no-print flex items-center gap-1 shrink-0">
+                    {project.link && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="GitHub Repository"
+                        aria-label={`${project.title} on GitHub`}
+                        className="p-1 text-muted-foreground hover:text-foreground transition-colors"
+                      >
+                        <Github className="w-3.5 h-3.5" />
+                      </a>
+                    )}
                     {project.youtube && (
                       <a
                         href={project.youtube}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center text-sm text-muted-foreground hover:text-red-500 transition-colors"
-                        suppressHydrationWarning
+                        title="YouTube Demo"
+                        aria-label={`${project.title} demo on YouTube`}
+                        className="p-1 text-muted-foreground hover:text-foreground transition-colors"
                       >
-                        <Youtube className="w-4 h-4 mr-1" />
-                        YouTube
+                        <Youtube className="w-3.5 h-3.5" />
                       </a>
                     )}
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground transition-colors"
-                      suppressHydrationWarning
-                    >
-                      <ExternalLink className="w-4 h-4 mr-1" />
-                      GitHub
-                    </a>
                   </div>
                 </div>
-                <h3 className="font-semibold text-foreground mb-2">{project.title}</h3>
-                <p className="text-sm text-muted-foreground mb-4 leading-relaxed flex-1">{project.description}</p>
-                <div className="flex flex-wrap gap-2">
-                  {project.stack.map((item, stackIndex) => (
-                    <span key={stackIndex} className="px-2 py-1 text-xs bg-secondary text-muted-foreground rounded-md">
-                      {item}
+
+                <p className="text-xs leading-relaxed text-muted-foreground text-pretty">
+                  {project.description}
+                </p>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 pt-1">
+                <div className="flex flex-wrap gap-1">
+                  {project.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-1.5 py-0.5 text-[10px] font-mono text-muted-foreground bg-secondary rounded"
+                    >
+                      {tech}
                     </span>
                   ))}
                 </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="no-print inline-flex items-center gap-0.5 text-[11px] font-medium text-muted-foreground hover:text-foreground shrink-0 transition-colors"
+                  >
+                    Code
+                    <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   )

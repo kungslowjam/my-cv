@@ -2,32 +2,34 @@ import { skillCategories } from "@/lib/data"
 
 export function SkillsSection() {
   return (
-    <section id="skills" className="py-24 px-4 sm:px-6 lg:px-8" suppressHydrationWarning>
-      <div className="max-w-4xl mx-auto" suppressHydrationWarning>
-        <div className="grid lg:grid-cols-3 gap-12 items-start">
-          <div className="lg:col-span-1">
-            <h2 className="text-sm font-medium tracking-widest text-muted-foreground uppercase sticky top-24">
-              Skills
-            </h2>
+    <section id="skills" className="py-10 border-b border-border">
+      <div className="mb-6">
+        <h2 className="text-xs font-mono font-medium uppercase tracking-widest text-muted-foreground">
+          Technical Skills
+        </h2>
+      </div>
+
+      <div className="space-y-4">
+        {skillCategories.map((group) => (
+          <div
+            key={group.category}
+            className="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-2 md:gap-6 items-baseline"
+          >
+            <h3 className="text-xs font-medium text-muted-foreground">
+              {group.category}
+            </h3>
+            <div className="flex flex-wrap gap-1.5">
+              {group.skills.map((skill) => (
+                <span
+                  key={skill}
+                  className="px-2.5 py-1 text-xs text-foreground bg-card border border-border rounded-md"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
           </div>
-          <div className="lg:col-span-2 space-y-8">
-            {skillCategories.map((category, index) => (
-              <div key={index}>
-                <h3 className="text-sm font-medium text-foreground mb-4">{category.category}</h3>
-                <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill, skillIndex) => (
-                    <span
-                      key={skillIndex}
-                      className="px-3 py-1.5 text-sm bg-secondary text-foreground rounded-full border border-border hover:border-foreground/30 hover:bg-secondary/80 transition-all duration-200 cursor-default"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        ))}
       </div>
     </section>
   )

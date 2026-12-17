@@ -3,17 +3,31 @@ import type { Metadata, Viewport } from "next"
 import Script from "next/script"
 import { Inter, JetBrains_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
+import { siteMetadata } from "@/lib/data"
 import "./globals.css"
 
-const _inter = Inter({ subsets: ["latin"] })
-const _jetbrainsMono = JetBrains_Mono({ subsets: ["latin"] })
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+})
 
-import { siteMetadata } from "@/lib/data"
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+})
 
 export const metadata: Metadata = {
   title: siteMetadata.title,
   description: siteMetadata.description,
-  generator: "v0.app",
+  metadataBase: new URL(siteMetadata.siteUrl),
+  openGraph: {
+    title: siteMetadata.title,
+    description: siteMetadata.description,
+    url: siteMetadata.siteUrl,
+    type: "website",
+  },
   icons: {
     icon: [
       {
@@ -34,7 +48,10 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#fafafa",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fcfcfb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c0d0f" },
+  ],
   width: "device-width",
   initialScale: 1,
 }
@@ -45,27 +62,17 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className={`font-sans antialiased`} suppressHydrationWarning={true}>
-        <Script id="strip-bis-attributes" strategy="beforeInteractive">
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+      <body className="font-sans antialiased" suppressHydrationWarning>
+        <Script id="theme-init" strategy="beforeInteractive">
           {`
             (function() {
-              function strip() {
-                document.querySelectorAll('[bis_skin_checked]').forEach((el) => el.removeAttribute('bis_skin_checked'));
-                document.querySelectorAll('[bis_register]').forEach((el) => el.removeAttribute('bis_register'));
-              }
-              strip();
-              // Observe for changes to catch late injections by extensions
-              const observer = new MutationObserver((mutations) => {
-                let shouldStrip = false;
-                mutations.forEach((mutation) => {
-                  if (mutation.type === 'attributes' && (mutation.attributeName === 'bis_skin_checked' || mutation.attributeName === 'bis_register')) {
-                    shouldStrip = true;
-                  }
-                });
-                if (shouldStrip) strip();
-              });
-              observer.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['bis_skin_checked', 'bis_register'] });
+              try {
+                var stored = localStorage.getItem('cv-theme');
+                if (stored === 'dark') {
+                  document.documentElement.classList.add('dark');
+                }
+              } catch (e) {}
             })();
           `}
         </Script>

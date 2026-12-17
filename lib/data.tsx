@@ -9,6 +9,7 @@ import {
     Phone,
     MapPin,
     Youtube,
+    Github,
     GraduationCap,
     Droplets,
     Wind,
@@ -159,7 +160,7 @@ export const experiences = [
         title: "Research Assistant",
         company: "TISTR",
         period: "2022 — Present",
-        description: "AI/vision systems for automation & environment. Coordincated multi-stakeholder research proposals. Leading Pedestrian AI & Wildlife Monitoring projects.",
+        description: "AI/vision systems for automation & environment. Coordinated multi-stakeholder research proposals. Leading Pedestrian AI & Wildlife Monitoring projects.",
         current: true,
     },
     {
@@ -204,8 +205,8 @@ export const skillCategories = [
 export const navLinks = [
     { href: "#about", label: "About" },
     { href: "#education", label: "Education" },
-    { href: "#projects", label: "Projects" },
     { href: "#experience", label: "Experience" },
+    { href: "#projects", label: "Projects" },
     { href: "#skills", label: "Skills" },
     { href: "#contact", label: "Contact" },
 ]
@@ -236,6 +237,12 @@ export const contactInfo = [
         href: null,
     },
     {
+        icon: Github,
+        label: "GitHub",
+        value: "github.com/kungslowjam",
+        href: "https://github.com/kungslowjam",
+    },
+    {
         icon: Youtube,
         label: "YouTube",
         value: "KodeMind",
@@ -259,7 +266,7 @@ export const siteMetadata = {
     title: "Kodnatthaphat Authaianurak | AI & Robotics Researcher",
     description:
         "Building AI-driven robotic systems, computer vision pipelines, and IoT networks for real-world field applications.",
-    siteUrl: "https://kodmind.com", // Placeholder
+    siteUrl: "https://kodnatthaphat.vercel.app",
 }
 
 export const heroData = {

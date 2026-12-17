@@ -1,61 +1,60 @@
 import Image from "next/image"
-import { GraduationCap } from "lucide-react"
 import { education } from "@/lib/data"
 
 export function EducationSection() {
   return (
-    <section id="education" className="py-24 px-4 sm:px-6 lg:px-8 bg-secondary/50" suppressHydrationWarning>
-      <div className="max-w-4xl mx-auto" suppressHydrationWarning>
-        <div className="grid lg:grid-cols-3 gap-12 items-start">
-          <div className="lg:col-span-1">
-            <h2 className="text-sm font-medium tracking-widest text-muted-foreground uppercase sticky top-24">
-              Education
-            </h2>
-          </div>
-          <div className="lg:col-span-2 space-y-6">
-            {education.map((edu, index) => (
-              <div
-                key={index}
-                className="group p-6 bg-card rounded-xl border border-border hover:border-foreground/20 transition-all duration-300 hover:shadow-md"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="relative flex-shrink-0 w-12 h-12 flex items-center justify-center bg-secondary rounded-lg overflow-hidden border border-border/50">
-                    {edu.logo ? (
-                      <Image
-                        src={edu.logo}
-                        alt={`${edu.institution} logo`}
-                        width={40}
-                        height={40}
-                        className="object-contain p-1"
-                      />
-                    ) : (
-                      <GraduationCap className="w-6 h-6 text-foreground" />
-                    )}
+    <section id="education" className="py-10 border-b border-border">
+      <div className="mb-6">
+        <h2 className="text-xs font-mono font-medium uppercase tracking-widest text-muted-foreground">
+          Education
+        </h2>
+      </div>
+
+      <div className="space-y-8">
+        {education.map((edu, index) => (
+          <article
+            key={index}
+            className="cv-item grid grid-cols-1 md:grid-cols-[140px_1fr] gap-2 md:gap-8"
+          >
+            <div className="font-mono text-xs text-muted-foreground md:pt-1 flex items-center md:items-start gap-2 md:flex-col">
+              <span>{edu.year}</span>
+              {edu.current && (
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-medium rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+                  Current
+                </span>
+              )}
+            </div>
+
+            <div className="space-y-2.5">
+              <div className="flex items-start gap-3">
+                {edu.logo && (
+                  <div className="relative w-9 h-9 shrink-0 rounded-md overflow-hidden bg-white border border-border p-1 mt-0.5">
+                    <Image
+                      src={edu.logo}
+                      alt={edu.institution}
+                      fill
+                      className="object-contain p-0.5"
+                    />
                   </div>
-                  <div className="flex-1">
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-1">
-                      <h3 className="font-semibold text-foreground leading-tight" suppressHydrationWarning>{edu.degree}</h3>
-                      {edu.current && (
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-foreground text-background w-fit">
-                          Current
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-muted-foreground mb-1" suppressHydrationWarning>{edu.institution}</p>
-                    <p className="text-sm text-muted-foreground mb-3" suppressHydrationWarning>{edu.year}</p>
-                    {edu.highlights?.length ? (
-                      <ul className="text-sm text-muted-foreground space-y-1 list-disc pl-5 marker:text-foreground/60" suppressHydrationWarning>
-                        {edu.highlights.map((item, itemIndex) => (
-                          <li key={itemIndex} suppressHydrationWarning>{item}</li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </div>
+                )}
+                <div>
+                  <h3 className="text-[15px] font-semibold text-foreground leading-snug">
+                    {edu.degree}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">{edu.institution}</p>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
+
+              <ul className="space-y-1.5 text-sm text-muted-foreground pl-4 list-disc marker:text-border">
+                {edu.highlights.map((item, i) => (
+                  <li key={i} className="leading-relaxed">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   )

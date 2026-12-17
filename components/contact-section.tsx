@@ -1,47 +1,88 @@
 "use client"
 
+import { useState } from "react"
+import { ArrowUpRight, Check, Copy } from "lucide-react"
 import { contactInfo } from "@/lib/data"
 
 export function ContactSection() {
+  const [copiedValue, setCopiedValue] = useState<string | null>(null)
+
+  const handleCopy = async (value: string) => {
+    try {
+      await navigator.clipboard.writeText(value)
+      setCopiedValue(value)
+      setTimeout(() => setCopiedValue(null), 1800)
+    } catch {}
+  }
+
   return (
-    <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
-        <div className="grid lg:grid-cols-3 gap-12 items-start">
-          <div className="lg:col-span-1">
-            <h2 className="text-sm font-medium tracking-widest text-muted-foreground uppercase sticky top-24">
-              Contact
-            </h2>
-            <p className="text-muted-foreground mt-4 text-sm leading-relaxed">
-              Feel free to reach out for collaborations, research opportunities, or just to say hello.
-            </p>
-          </div>
-          <div className="lg:col-span-2">
-            <div className="space-y-6">
-              {contactInfo.map((info, index) => (
-                <div key={index} className="flex items-center gap-4">
-                  <div className="p-2 bg-secondary rounded-lg">
-                    <info.icon className="w-4 h-4 text-foreground" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground uppercase tracking-wide">{info.label}</p>
-                    {info.href ? (
+    <section id="contact" className="py-10">
+      <div className="grid grid-cols-1 md:grid-cols-[140px_1fr] gap-4 md:gap-8">
+        <h2 className="text-xs font-mono font-medium uppercase tracking-widest text-muted-foreground md:pt-1">
+          Contact
+        </h2>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {contactInfo.map((item) => {
+            const Icon = item.icon
+            const isEmail = item.href?.startsWith("mailto:")
+            const isExternal = item.href?.startsWith("http")
+            const isCopied = copiedValue === item.value
+
+            return (
+              <div
+                key={item.label}
+                className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg border border-border bg-card"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <Icon className="w-4 h-4 text-muted-foreground shrink-0" />
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-mono text-muted-foreground">{item.label}</p>
+                    {item.href ? (
                       <a
-                        href={info.href}
-                        target={info.href.startsWith("http") ? "_blank" : undefined}
-                        rel={info.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                        className="text-foreground hover:text-muted-foreground transition-colors"
-                        suppressHydrationWarning
+                        href={item.href}
+                        target={isExternal ? "_blank" : undefined}
+                        rel={isExternal ? "noopener noreferrer" : undefined}
+                        className="text-xs sm:text-sm font-medium text-foreground hover:underline truncate block"
                       >
-                        {info.value}
+                        {item.value}
                       </a>
                     ) : (
-                      <p className="text-foreground">{info.value}</p>
+                      <p className="text-xs sm:text-sm font-medium text-foreground truncate">
+                        {item.value}
+                      </p>
                     )}
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
+
+                {isEmail ? (
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(item.value)}
+                    title="Copy email"
+                    aria-label={`Copy ${item.value}`}
+                    className="no-print p-1.5 text-muted-foreground hover:text-foreground hover:bg-secondary rounded-md transition-colors shrink-0 cursor-pointer"
+                  >
+                    {isCopied ? (
+                      <Check className="w-3.5 h-3.5 text-emerald-500" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
+                    )}
+                  </button>
+                ) : isExternal && item.href ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${item.label}`}
+                    className="no-print p-1.5 text-muted-foreground hover:text-foreground hover:bg-secondary rounded-md transition-colors shrink-0"
+                  >
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                ) : null}
+              </div>
+            )
+          })}
         </div>
       </div>
     </section>
