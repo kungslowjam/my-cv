@@ -19,7 +19,7 @@ export function AboutSection() {
 
           <div className="pt-2">
             <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2.5">
-              Research Interests
+              Core Focus Areas
             </p>
             <div className="flex flex-wrap gap-1.5">
               {researchInterests.map((interest) => (

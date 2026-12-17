@@ -29,7 +29,7 @@ export function HeroSection() {
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-muted-foreground/80" />
-              Adelaide, Australia
+              Adelaide, SA, Australia
             </span>
             <a
               href="mailto:auth0004@flinders.edu.au"
@@ -43,7 +43,7 @@ export function HeroSection() {
               className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
             >
               <Phone className="w-3.5 h-3.5 text-muted-foreground/80" />
-              0428-542-6125
+              +61 428 542 612
             </a>
           </div>
 

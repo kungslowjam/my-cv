@@ -116,27 +116,23 @@ export const projects: Project[] = [
         title: "Robotic Plasma Cutting System for Gas Cylinders",
         year: "2018",
         description:
-            "Developed and integrated a robotic plasma cutting system specifically designed for cutting the base of cooking gas cylinders.",
+            "Developed and integrated a robotic plasma cutting system specifically designed for automated base-cutting of cooking gas cylinders in industrial manufacturing.",
         icon: Bot,
         tags: ["Robotics", "Plasma Cutting", "Automation", "Manufacturing"],
-        media: [
-            { type: "youtube", src: "https://youtube.com/shorts/MmRyXz4pvY8?si=YLZyjBBuJcuFFzVO", alt: "Robotic plasma cutting system in action" },
-        ],
     },
 ]
 
 export const education = [
     {
         degree: "Master of Computer Science (Artificial Intelligence)",
-        institution: "Flinders University, Adelaide, Australia",
+        institution: "Flinders University, Adelaide, SA, Australia",
         year: "2025 – 2026",
         logo: flindersLogo,
         highlights: [
-            "Royal Thai Government (OCSC) Scholarship",
-            "Full Scholarship pathway for MSc & PhD in AI and Robotics",
-            "Completed: December 2026 (72.0 units)",
-            "Final GPA: 6.25 / 7.00",
+            "Final GPA: 6.25 / 7.00 (Completed Dec 2026 · 72.0 units)",
             "High Distinction (HD) in Masters Research Project (13.5 units) and Research Methods",
+            "High Distinction (HD) in Neural Networks & Machine Learning, Advanced Data Mining, and Computer Programming",
+            "Royal Thai Government (OCSC) Scholarship Recipient",
         ],
         current: false,
     },
@@ -158,24 +154,40 @@ export const education = [
 
 export const experiences = [
     {
-        title: "Research Assistant",
-        company: "TISTR",
+        title: "Research Assistant (AI & Robotics Systems)",
+        company: "Thailand Institute of Scientific and Technological Research (TISTR)",
+        location: "Pathum Thani, Thailand",
         period: "2022 — Present",
-        description: "AI/vision systems for automation & environment. Coordinated multi-stakeholder research proposals. Leading Pedestrian AI & Wildlife Monitoring projects.",
+        description: "End-to-end engineering of AI, computer vision, and IoT systems for public safety, industrial automation, and environmental monitoring.",
+        highlights: [
+            "Led a THB 560,000 Smart Pedestrian Crossing project integrating real-time YOLOv10 detection on NVIDIA Jetson Industrial Orin with PLC traffic-light control.",
+            "Designed and deployed a LoRa/Meshtastic + Edge ML wildlife monitoring and real-time community alert system with custom firmware and web dashboard.",
+            "Coordinated multi-stakeholder R&D proposals, hardware/software integration, and field validation trials.",
+        ],
         current: true,
     },
     {
         title: "Process Improvement Engineer",
-        company: "Inoue Rubber (Thailand)",
+        company: "Inoue Rubber (Thailand) PCL",
+        location: "Pathum Thani, Thailand",
         period: "Mar 2019 — Jan 2022",
-        description: "Lean manufacturing, root cause analysis, and SOP creation to optimize rubber product manufacturing.",
+        description: "Manufacturing process optimization and quality engineering across rubber component production lines.",
+        highlights: [
+            "Applied lean manufacturing principles and root cause analysis (RCA) to resolve bottlenecks and improve production efficiency.",
+            "Authored and standardized Standard Operating Procedures (SOPs) to ensure consistent manufacturing quality and operator safety.",
+        ],
         current: false,
     },
     {
         title: "Machine Vision Engineer",
-        company: "Robot System",
+        company: "Robot System Co., Ltd.",
+        location: "Thailand",
         period: "Apr 2018 — Mar 2019",
-        description: "Integrated 3D vision (Gocator) with robotic grinding systems. Performed real-world coordinate calibration.",
+        description: "Industrial 3D machine vision and robotic system integration for automated manufacturing.",
+        highlights: [
+            "Integrated Gocator 3D laser line profile sensors with industrial robotic grinding cells.",
+            "Executed real-world coordinate and hand-eye calibration for accurate automated path execution.",
+        ],
         current: false,
     },
 ]
@@ -215,26 +227,26 @@ export const navLinks = [
 export const contactInfo = [
     {
         icon: Mail,
-        label: "Email (Academic)",
+        label: "Email",
         value: "auth0004@flinders.edu.au",
         href: "mailto:auth0004@flinders.edu.au",
     },
     {
         icon: Mail,
-        label: "Email (TISTR)",
+        label: "Work Email (TISTR)",
         value: "kodnatthaphat@tistr.or.th",
         href: "mailto:kodnatthaphat@tistr.or.th",
     },
     {
         icon: Phone,
-        label: "Phone",
-        value: "0428-542-6125",
+        label: "Mobile (AU)",
+        value: "+61 428 542 612",
         href: "tel:+61428542612",
     },
     {
         icon: MapPin,
         label: "Location",
-        value: "Adelaide, Australia",
+        value: "Adelaide, SA, Australia",
         href: null,
     },
     {
@@ -254,29 +266,27 @@ export const contactInfo = [
 export const about = {
     paragraphs: [
         <>
-            Royal Thai Government (OCSC) Scholar with a{" "}
-            <span className="font-medium text-foreground">Master of Computer Science (AI)</span> from Flinders University (Dec 2026, GPA 6.25/7.00)
-            and Research Assistant at TISTR.
+            <span className="font-medium text-foreground">Master of Computer Science (Artificial Intelligence)</span> graduate from Flinders University (Dec 2026, GPA 6.25/7.00, High Distinction in Masters Research Project) with a Bachelor of Engineering (Mechanical) and 6+ years of industry and applied R&amp;D experience.
         </>,
-        "I am preparing for a PhD in applied robotics within my scholarship scope of Computer Science/IT, with broad interests across mechatronics, AI-enabled systems, data-driven methods, and real-world deployment. Fully funded by OCSC; eligible for additional university/top-up scholarships where permitted (non-bonded, subject to approval).",
+        "Experienced in delivering end-to-end engineering solutions from prototype to field deployment — including edge computer vision on NVIDIA Jetson Orin, 3D machine vision calibration, PLC/SCADA automation, and LoRa IoT networks. Based in Adelaide, South Australia and seeking AI, Computer Vision, Robotics, or Embedded Systems roles across Australia.",
     ],
-    resumeUrl: "/cv.pdf", // Placeholder
+    resumeUrl: "/cv.pdf",
 }
 
 export const siteMetadata = {
-    title: "Kodnatthaphat Authaianurak | AI & Robotics Researcher",
+    title: "Kodnatthaphat Authaianurak | AI, Computer Vision & Robotics Engineer",
     description:
-        "Building AI-driven robotic systems, computer vision pipelines, and IoT networks for real-world field applications.",
+        "Master of Computer Science (AI) graduate based in Adelaide, Australia. 6+ years building computer vision pipelines, embedded IoT systems, and industrial robotics/PLC automation.",
     siteUrl: "https://kodnatthaphat.vercel.app",
 }
 
 export const heroData = {
     name: "Kodnatthaphat Authaianurak",
-    role: "AI & Robotics Researcher",
+    role: "AI, Computer Vision & Robotics Engineer",
     avatarUrl: profilePic,
-    scholarship: "OCSC Scholar",
+    scholarship: "Open to Work · Australia",
     description:
-        "Building AI-driven robotic systems, computer vision pipelines, and IoT networks for real-world field applications.",
+        "Master of Computer Science (AI) graduate with 6+ years of industry and R&D experience building production computer vision pipelines, embedded IoT systems, and industrial robotics/PLC automation.",
     actions: {
         primary: { label: "View Projects", href: "#projects" },
         secondary: { label: "Download CV", href: "/cv.pdf" },
@@ -285,11 +295,11 @@ export const heroData = {
 }
 
 export const researchInterests = [
+    { name: "Computer Vision & Edge AI", icon: "Eye" },
     { name: "Autonomous Robotics", icon: "Sparkles" },
-    { name: "Computer Vision", icon: "Eye" },
-    { name: "Edge Intelligence & IoT", icon: "Cpu" },
+    { name: "Embedded Systems & IoT", icon: "Cpu" },
+    { name: "Industrial Automation & PLC", icon: "Users" },
     { name: "Smart Agriculture", icon: "Sprout" },
-    { name: "Human–Robot Collaboration", icon: "Users" },
 ]
 
 export const sideProjects = [
