@@ -143,6 +143,20 @@ export const projects: Project[] = [
 
 export const education = [
     {
+        degree: "Doctor of Philosophy (PhD) — Computer Engineering and Data Analytics",
+        institution: "Adelaide University, Adelaide, SA, Australia",
+        year: "2027 – 2031",
+        logo: null,
+        badge: "Incoming",
+        highlights: [
+            "Research Topic: Intelligent Mobile Sensing and Data-Driven Analytics for Smart Water Networks (A Portable Multimodal Platform for Hydrant-Based Network Monitoring)",
+            "Developing a transfer-aware multimodal edge-AI framework for reliable mobile acoustic–pressure leak detection under repeated installation and cross-hydrant domain shift",
+            "Core methodology: Synchronised acoustic–pressure sensing, relative transfer-path analysis, quality-conditioned multimodal fusion, grouped held-out-hydrant validation, and on-device edge inference",
+            "Funded by Royal Thai Government (OCSC) Scholarship (MSc & PhD Pathway)",
+        ],
+        current: false,
+    },
+    {
         degree: "Master of Computer Science (Artificial Intelligence)",
         institution: "Flinders University, Adelaide, SA, Australia",
         year: "2025 – 2026",
@@ -285,7 +299,8 @@ export const contactInfo = [
 export const about = {
     paragraphs: [
         <>
-            <span className="font-medium text-foreground">Master of Computer Science (Artificial Intelligence)</span> graduate from Flinders University (Dec 2026, GPA 6.25/7.00, High Distinction in Masters Research Project) with a Bachelor of Engineering (Mechanical) and 6+ years of industry and applied R&amp;D experience.
+            Incoming <span className="font-medium text-foreground">PhD Candidate in Computer Engineering &amp; Data Analytics</span> at Adelaide University (2027–2031) and{" "}
+            <span className="font-medium text-foreground">Master of Computer Science (AI)</span> graduate from Flinders University (Dec 2026, GPA 6.25/7.00, High Distinction in Masters Research Project), with a Bachelor of Engineering (Mechanical) and 6+ years of industry and applied R&amp;D experience.
         </>,
         "Experienced in delivering end-to-end engineering solutions from prototype to field deployment — including edge computer vision on NVIDIA Jetson Orin, 3D machine vision calibration, PLC/SCADA automation, and LoRa IoT networks. Based in Adelaide, South Australia and seeking AI, Computer Vision, Robotics, or Embedded Systems roles across Australia.",
     ],
