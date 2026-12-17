@@ -41,6 +41,18 @@ export type Project = {
 
 export const projects: Project[] = [
     {
+        title: "AIRDE: AI Robustness Diagnostic Engine (Master's Thesis — HD)",
+        year: "2026",
+        description:
+            "Built and benchmarked a 4-pillar reliability diagnostic engine for Vision-Language Models (Qwen2-VL LoRA via llama.cpp + FastAPI) in real-world agricultural leaf disease diagnosis. Evaluated end-to-end system efficiency across multi-stage pipelines (Baseline, Agricultural Noise Perturbations, Conformal Prediction, XAI/TAM Saliency, and MMD Drift Detection) over 32,880 requests per constrained edge-gateway profile with zero failures/timeouts. Supervised by A/Prof Greg Falzon, Flinders University.",
+        icon: BarChart3,
+        tags: ["Qwen2-VL", "llama.cpp", "FastAPI", "Conformal Prediction", "XAI", "Systems Benchmark", "HD Thesis"],
+        media: [
+            { type: "image", src: "/projects/airde-dashboard.jpg", alt: "AIRDE Leaf Health Report & 4-Pillar Robustness Diagnostic Dashboard" },
+            { type: "image", src: "/projects/airde-report-card.jpg", alt: "AIRDE Model Reliability Report Card with Foliar Saliency Map & Conformal Coverage" },
+        ],
+    },
+    {
         title: "Pedestrian Crossing Detection with AI-Controlled PLC Traffic System (Jetson Industrial Orin)",
         year: "2025",
         description:
@@ -130,8 +142,8 @@ export const education = [
         logo: flindersLogo,
         highlights: [
             "Final GPA: 6.25 / 7.00 (Completed Dec 2026 · 72.0 units)",
-            "High Distinction (HD) in Masters Research Project (13.5 units) and Research Methods",
-            "High Distinction (HD) in Neural Networks & Machine Learning, Advanced Data Mining, and Computer Programming",
+            "Masters Research Project (HD, 13.5 units): AIRDE — AI Robustness Diagnostic Engine (VLM Reliability & System Efficiency Benchmarking)",
+            "High Distinction (HD) in Research Methods, Neural Networks & Machine Learning, Advanced Data Mining, and Computer Programming",
             "Royal Thai Government (OCSC) Scholarship Recipient",
         ],
         current: false,
@@ -195,7 +207,7 @@ export const experiences = [
 export const skillCategories = [
     {
         category: "AI / Computer Vision",
-        skills: ["Python", "OpenCV", "TensorFlow", "PyTorch", "YOLOv10", "Faster R-CNN", "Data Mining", "Neural Networks"],
+        skills: ["Python", "OpenCV", "TensorFlow", "PyTorch", "YOLOv10", "Faster R-CNN", "Qwen2-VL / VLMs", "llama.cpp", "Data Mining"],
     },
     {
         category: "Embedded / IoT",
