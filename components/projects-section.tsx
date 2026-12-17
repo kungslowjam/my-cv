@@ -67,6 +67,15 @@ export function ProjectsSection() {
                 <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
                   {project.description}
                 </p>
+                {project.highlights && project.highlights.length > 0 && (
+                  <ul className="pt-1.5 space-y-1.5 text-sm text-muted-foreground pl-4 list-disc marker:text-border">
+                    {project.highlights.map((item, i) => (
+                      <li key={i} className="leading-relaxed">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
 
               <div className="flex flex-wrap gap-1.5">

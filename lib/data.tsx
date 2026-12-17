@@ -34,6 +34,7 @@ export type Project = {
     title: string
     year: string
     description: string
+    highlights?: string[]
     icon: any
     tags: string[]
     media?: ProjectMedia[]
@@ -41,12 +42,18 @@ export type Project = {
 
 export const projects: Project[] = [
     {
-        title: "AIRDE: AI Robustness Diagnostic Engine (Master's Thesis — HD)",
+        title: "AIRDE: Modular Diagnostic Framework for Vision System Reliability & Efficiency (Master's Thesis — HD)",
         year: "2026",
         description:
-            "Built and benchmarked a 4-pillar reliability diagnostic engine for Vision-Language Models (Qwen2-VL LoRA via llama.cpp + FastAPI) in real-world agricultural leaf disease diagnosis. Evaluated end-to-end system efficiency across multi-stage pipelines (Baseline, Agricultural Noise Perturbations, Conformal Prediction, XAI/TAM Saliency, and MMD Drift Detection) over 32,880 requests per constrained edge-gateway profile with zero failures/timeouts. Supervised by A/Prof Greg Falzon, Flinders University.",
+            "Master's thesis at Flinders University (supervised by A/Prof Dr Greg Falzon) engineering and benchmarking the System Efficiency (RQ5) of AIRDE — a containerized FastAPI + Next.js diagnostic platform wrapping a 512-pixel AgriPath Qwen2-VL 2B LoRA64 (Q4_K_M GGUF) model served via llama.cpp for mission-critical agricultural leaf disease diagnosis.",
+        highlights: [
+            "Model screening & serving: Evaluated LoRA16/32/64 checkpoints at 512 px and 1,024 px; selected LoRA64 512 px Q4_K_M (86.33% top-1, 76.37% field accuracy) cutting baseline latency from 12.31 s to 4.22 s/image.",
+            "Multi-stage reliability profiling (P0–P3): Quantified the end-to-end latency tax of adding Agricultural Noise stress tests, Conformal Prediction, XAI/TAM saliency, and MMD drift detection — rising from 5.82 s/image (P0) to 64.60 s/image (P3) across 8,220 matched pairs per contrast.",
+            "Enterprise-scale ARM64/QEMU stress testing: Completed >148,000 HTTP requests with zero transport failures across three edge-gateway resource envelopes (4 vCPU/8 GB to 2 vCPU/2 GB), Modular Monolith vs. Microservices topologies, and 1–8 concurrent workers.",
+            "Bottleneck & timing isolation: Identified vCPU limits (not RAM) and shared-model contention beyond 2 workers as primary throughput drivers, and validated inference vs. integration overhead separation via same-process no-op subtraction (0.088% / 11.30 ms residual).",
+        ],
         icon: BarChart3,
-        tags: ["Qwen2-VL", "llama.cpp", "FastAPI", "Conformal Prediction", "XAI", "Systems Benchmark", "HD Thesis"],
+        tags: ["Qwen2-VL 2B", "LoRA / GGUF", "llama.cpp", "FastAPI", "Next.js", "Docker / ARM64", "Conformal Prediction", "XAI / MMD"],
         media: [
             { type: "image", src: "/projects/airde-dashboard.jpg", alt: "AIRDE Leaf Health Report & 4-Pillar Robustness Diagnostic Dashboard" },
             { type: "image", src: "/projects/airde-report-card.jpg", alt: "AIRDE Model Reliability Report Card with Foliar Saliency Map & Conformal Coverage" },
