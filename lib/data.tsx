@@ -134,10 +134,11 @@ export const education = [
         highlights: [
             "Royal Thai Government (OCSC) Scholarship",
             "Full Scholarship pathway for MSc & PhD in AI and Robotics",
-            "Expected Completion: December 2026",
-            "Current GPA: 6.12 / 7.00",
+            "Completed: December 2026 (72.0 units)",
+            "Final GPA: 6.25 / 7.00",
+            "High Distinction (HD) in Masters Research Project (13.5 units) and Research Methods",
         ],
-        current: true,
+        current: false,
     },
     {
         degree: "Bachelor of Engineering (Mechanical Engineering)",
@@ -253,8 +254,8 @@ export const contactInfo = [
 export const about = {
     paragraphs: [
         <>
-            Royal Thai Government (OCSC) Scholar completing an{" "}
-            <span className="font-medium text-foreground">MCS (AI)</span> at Flinders University (expected Dec 2026)
+            Royal Thai Government (OCSC) Scholar with a{" "}
+            <span className="font-medium text-foreground">Master of Computer Science (AI)</span> from Flinders University (Dec 2026, GPA 6.25/7.00)
             and Research Assistant at TISTR.
         </>,
         "I am preparing for a PhD in applied robotics within my scholarship scope of Computer Science/IT, with broad interests across mechatronics, AI-enabled systems, data-driven methods, and real-world deployment. Fully funded by OCSC; eligible for additional university/top-up scholarships where permitted (non-bonded, subject to approval).",
